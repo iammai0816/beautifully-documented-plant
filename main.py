@@ -19,8 +19,17 @@ def output_path():
     return os.path.join(os.getcwd(), "entry.txt")
 
 
+def check_gate(line):
+    """The sealed gate: UTF-8 text of 1 to 140 characters, not only space."""
+    if not line.strip():
+        raise ValueError("entry line is only white space")
+    if not 1 <= len(line) <= 140:
+        raise ValueError(f"entry line is {len(line)} characters, gate is 140")
+    return line
+
+
 def main():
-    assert 1 <= len(LINE) <= 140, len(LINE)
+    check_gate(LINE)
     path = output_path()
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
